@@ -14,7 +14,7 @@
 | Windows 10/11，x64 | `BitDeviceMCP-版本号-Setup.exe` |
 | Windows 便携版 | `BitDeviceMCP-版本号.exe` |
 
-**1.1.0 暂停发布（2026-12-07）**：macOS 安装包存在未覆盖旧应用、产生重复文件夹的问题，该版本已撤回草稿。正在重新制作安装包并验证从 1.0.0 原位升级；验收完成前请勿使用此前下载的 1.1.0 安装包。
+**[下载 macOS 1.1.0 安装包](https://github.com/Tonyhzk/bit-device-mcp-releases/releases/download/v1.1.0/BitDeviceMCP-1.1.0.pkg)**。2026-12-07 已替换为修正安装失败和旧应用未被覆盖问题的新包，文件名保持不变。此前下载过的用户请重新下载；文件大小为 129279604 字节，SHA-256 以本版 `SHA256SUMS.txt` 为准。
 
 macOS 应用本体使用维护者自签名证书，PKG 外层不附加自签名。尚未经过 Apple Developer ID 签名或公证；首次打开可能需要根据系统「隐私与安全性」提示手动允许，无需导入证书或关闭 Gatekeeper。
 

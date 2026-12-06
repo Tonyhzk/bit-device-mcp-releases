@@ -10,11 +10,13 @@
 
 | 系统 | 首次安装 |
 | --- | --- |
-| macOS 14 及以上，Apple Silicon | `BitDeviceMCP-版本号.pkg` |
+| macOS 14 及以上，Apple Silicon | Release 中标记为推荐的 PKG 安装包 |
 | Windows 10/11，x64 | `BitDeviceMCP-版本号-Setup.exe` |
 | Windows 便携版 | `BitDeviceMCP-版本号.exe` |
 
-macOS 安装包使用维护者自签名证书，尚未经过 Apple Developer ID 签名或公证；首次打开可能需要根据系统「隐私与安全性」提示手动允许。
+**1.1.0 macOS 请使用 [r1 修订安装包](https://github.com/Tonyhzk/bit-device-mcp-releases/releases/download/v1.1.0/BitDeviceMCP-1.1.0-macos-arm64-r1.pkg)**，修复原 PKG 的安装失败问题。原 `BitDeviceMCP-1.1.0.pkg` 已停用，仅供留档。
+
+macOS 应用本体使用维护者自签名证书，PKG 外层不附加自签名。尚未经过 Apple Developer ID 签名或公证；首次打开可能需要根据系统「隐私与安全性」提示手动允许，无需导入证书或关闭 Gatekeeper。
 
 ## 应用内更新
 

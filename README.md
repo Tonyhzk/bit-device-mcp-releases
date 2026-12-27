@@ -1,36 +1,152 @@
-# BitDeviceMCP
+<p align="center">
+  <img src="./assets/logo.png" width="80" height="80" alt="">
+</p>
 
-面向 AI Agent 的跨平台计算机控制与设备接入工具。
+<h1 align="center">BitDeviceMCP</h1>
 
-本仓库用于发布官方安装包、版本信息和用户更新说明。程序源码在独立私有仓库维护，本仓库不包含源码或开发凭据。
+<p align="center">
+  <strong>让 AI 使用你授权的电脑、手机和服务器</strong><br>
+  macOS · Windows · Linux · Android
+</p>
 
-## 下载
+<p align="center">
+  <a href="https://github.com/Tonyhzk/bit-device-mcp-releases/releases/latest"><strong>下载最新版</strong></a> ·
+  <a href="#快速接入">快速接入</a> ·
+  <a href="#多设备协作">多设备</a> ·
+  <a href="#权限与接管">权限管理</a>
+</p>
 
-请从 [Releases](https://github.com/Tonyhzk/bit-device-mcp-releases/releases) 选择稳定版本：
+BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备。你可以让 AI 查找文件、运行命令、操作浏览器或控制桌面，并为每台设备单独设置权限。**单机无需部署服务端，多台设备可以共用一个 MCP 地址。**
 
-| 系统 | 首次安装 |
-| --- | --- |
-| macOS 14 及以上，Apple Silicon | `BitDeviceMCP-版本号.pkg` |
-| Windows 10/11，x64 | `BitDeviceMCP-版本号-Setup.exe` |
-| Windows 便携版 | `BitDeviceMCP-版本号.exe` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.png">
+  <img src="./assets/overview-light.png" width="100%" alt="桌面端首页和使用统计。左侧可开启本机入口、复制 MCP 地址，右侧展示工具调用趋势、排行和接入渠道。">
+</picture>
 
-**[下载 macOS 1.1.0 安装包](https://github.com/Tonyhzk/bit-device-mcp-releases/releases/download/v1.1.0/BitDeviceMCP-1.1.0.pkg)**。2026-12-07 已替换为修正安装失败和旧应用未被覆盖问题的新包，文件名保持不变。此前下载过的用户请重新下载；文件大小为 129279604 字节，SHA-256 以本版 `SHA256SUMS.txt` 为准。
+<p align="center"><sub>桌面端首页与使用统计 · 全部截图均使用演示数据</sub></p>
 
-macOS 应用本体使用维护者自签名证书，PKG 外层不附加自签名。尚未经过 Apple Developer ID 签名或公证；首次打开可能需要根据系统「隐私与安全性」提示手动允许，无需导入证书或关闭 Gatekeeper。
+## 可以做什么
 
-## 应用内更新
+<table>
+  <thead>
+    <tr><th width="106">场景</th><th>可以这样告诉 AI</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>文件整理</td><td>在下载目录里找出内容相同、文件名不同的文件。列出路径和可节省的空间，先别删除。</td></tr>
+    <tr><td>后台任务</td><td>在项目目录运行测试。耗时较长就放到后台，完成后只列出失败用例和对应日志。</td></tr>
+    <tr><td>桌面操作</td><td>查看当前导出窗口。如果出现报错，截下这个窗口，把错误信息发给我。</td></tr>
+    <tr><td>浏览器</td><td>打开本地预览页，逐个检查导航链接。遇到打不开的页面，截下当前标签页并记下地址。</td></tr>
+    <tr><td>手机触控</td><td>在 Android 测试机上走一遍应用的新手引导，记录每一步出现的提示。</td></tr>
+    <tr><td>音视频</td><td>在样片的前 30 秒里，每隔 3 秒抽一帧，拼成一张标有时间的预览图，再取出第 12 到 18 秒的同期声。</td></tr>
+    <tr><td>目录同步</td><td>比较两台工作站的素材目录，列出新增文件、冲突和预计传输量，等我确认再同步。</td></tr>
+  </tbody>
+</table>
 
-从支持应用内更新的版本起，在左下角「更新日志」中检查新版。下载完成后点击「重启并更新」，程序会完成替换并重新打开，无需再次操作安装向导。Windows 已安装版可能需要确认系统 UAC。
+可用工具随设备平台和授权情况而变化。打开桌面端的「MCP与浏览器扩展」，可以查看工具参数、安装浏览器扩展，或接入已有的 MCP 子服务。多个 Agent 可以查找彼此的会话、互发消息，分别使用不同的浏览器窗口。
 
-自动检查每天进行一次，可在应用内关闭。下载和重启由用户决定；请在重要任务完成后重启。更新保留已有配置、认证信息和隧道身份。
+## 下载安装
 
-旧版若没有更新入口，需要先手动安装一次带有此功能的新版。
+打开 **[最新稳定版](https://github.com/Tonyhzk/bit-device-mcp-releases/releases/latest)**，在页面底部的 **Assets** 中选择客户端。客户端文件名均以 `BitDeviceMCP-<版本号>` 开头，按下表识别后缀。
 
-## 发布附件
+<table>
+  <thead>
+    <tr><th width="36%">系统</th><th>安装包后缀</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>macOS 14+<br>Apple 芯片</td><td><code>.pkg</code></td></tr>
+    <tr><td>Windows x64<br>10 (1809+) / 11</td><td>安装版 <code>-Setup.exe</code><br>便携版 <code>.exe</code>（无 Setup）</td></tr>
+    <tr><td>Android 13+<br>ARM64</td><td><code>-android-arm64.apk</code></td></tr>
+    <tr><td>Linux<br>systemd</td><td>x86-64 用 <code>-linux-amd64</code><br>ARM64 用 <code>-linux-arm64</code></td></tr>
+  </tbody>
+</table>
 
-- PKG、Setup 和 EXE：用于首次安装或手动更新。
-- `macos-arm64.zip`：供 macOS 应用内更新使用。
-- `update.json`：包含经过 Ed25519 签名的版本、文件大小和 SHA-256 信息，由程序验证。
-- Releases 中的更新说明：面向用户的功能变化。
+<details>
+<summary><strong>macOS 首次打开与 Android 系统授权</strong></summary>
 
-请仅使用本仓库正式发布的附件。
+- **macOS** 应用采用项目本地签名，尚未经过 Apple 公证。首次打开如遇系统提示，请先核对下载来源，再到「系统设置 → 隐私与安全性」确认。无需关闭 Gatekeeper。
+- **Android** 按系统提示安装 APK。需要控制其他应用时，按「系统授权」引导开启无障碍服务，并将 BitDeviceMCP 切到后台。读取手机文件可能还需要授予「所有文件访问权」。
+
+</details>
+
+<details>
+<summary><strong>Linux 无桌面安装</strong></summary>
+
+将对应架构的文件重命名为 `bit-device-mcp`，核对校验值后，在下载目录运行以下命令。
+
+```bash
+chmod +x ./bit-device-mcp
+sudo ./bit-device-mcp install
+```
+
+安装器会注册 systemd 服务并启用开机自启。按提示设置管理密码，或直接回车跳过远程管理。运行 `sudo bit-device-mcp web` 可获取本机管理地址和一次性登录码。视频功能需要系统安装 FFmpeg 和 FFprobe。
+
+**Linux 客户端以 root 身份运行。** 请谨慎开放终端、文件写入和可执行的子服务。HTTP 管理页只在可信网络内使用。
+
+</details>
+
+## 快速接入
+
+如果 AI 客户端和 BitDeviceMCP 在同一台电脑上，可以直接使用「本机」入口。
+
+1. 打开 BitDeviceMCP，在「设置 → 功能权限」里选择要开放的工具。
+2. 回到首页，选择「本机」。若入口还未开启，点击中央的电源按钮。
+3. 在 AI 客户端添加 **Streamable HTTP** 类型的 MCP 服务。使用首页的「复制地址」填入服务地址。若启用了访问密钥，点旁边的箭头，选择「复制 MCP 配置」，把认证信息一并填入客户端。
+4. 保存并刷新工具列表，在对话中发送下面这句话。
+
+> 请调用 BitDeviceMCP 的 `ConnectionCheck`，不传参数，告诉我设备是否连通。
+
+看到 `{"status":"ok"}` 就说明连接成功。含密钥的配置只填入可信客户端的设置，请勿发到聊天或公开的 Issue 中。
+
+### 该选哪个入口
+
+<table>
+  <thead>
+    <tr><th width="100">首页入口</th><th>适用场景</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>本机</strong></td><td>AI 客户端安装在同一台电脑上，直接使用首页显示的本机地址。</td></tr>
+    <tr><td><strong>局域网</strong></td><td>从同一可信网络的另一台设备接入。在「网络接入」选择网卡，开启入口后复制地址和认证配置。</td></tr>
+    <tr><td><strong>公网</strong></td><td>从云端访问一台设备。可选 OpenTunnel、Sakura Frp、Cloudflare Worker 或自建 HTTPS 入口，按提示使用 OAuth 或访问密钥。</td></tr>
+    <tr><td><strong>服务端</strong></td><td>从同一个 AI 客户端管理多台设备。绑定后，添加一次统一 MCP 地址并授权。</td></tr>
+  </tbody>
+</table>
+
+各入口可以同时使用，切换标签会保留现有连接。要关闭某个入口，选中它再点击电源按钮。
+
+## 多设备协作
+
+你可以让 AI 在 Windows 渲染工作站上检查导出进度，完成后只把新生成的样片传到 Mac 剪辑工作站，再抽几帧供你确认。想亲自查看导出窗口时，可以从网页打开远程桌面。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/devices-dark.png">
+  <img src="./assets/devices-light.png" width="100%" alt="网页控制台的我的设备页，演示两台工作站、一台 Linux 服务器和一部 Android 手机的在线状态及远程桌面入口。">
+</picture>
+
+桌面端支持连接官方服务或自托管服务。在网页控制台的「我的设备」中点击「添加新设备」获取设备码，再到桌面端「设置 → 网络接入 → 服务端」输入设备码。也可以直接在客户端选择「登录并绑定」。将「统一 MCP 地址」添加到 AI 客户端并授权后，就能让 AI 列出在线设备。
+
+- **传输与同步**　文件通过设备间的传输通道发送，无需把文件内容贴进对话。目录同步可以先预览变化和冲突，再传输并校验有变化的文件。
+- **组网访问**　给两端分别授权后，可以访问对方共享的 TCP 服务和内网资源，也可以只开放指定端口。组网优先尝试局域网和点对点直连，必要时使用中继。
+- **远程桌面**　确认网页端已授权，在目标设备上开启「允许被控」并完成系统授权。随后可从网页「我的设备」或客户端的「发起控制」连接。网页端可切换显示器，调整画质、帧率和码率。
+
+## 权限与接管
+
+在桌面端「设置 → 功能权限」里，可以单独控制读取、写入、文件管理、桌面操作、浏览器和终端等能力。只想让 AI 查找资料时，可以只开启「读取与搜索」。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/permissions-dark.png">
+  <img src="./assets/permissions-light.png" width="100%" alt="桌面端功能权限面板，按文件与分享、控制与执行、扩展与协作分组设置开关。">
+</picture>
+
+- **随时接管**　点击底部「用户接管」或使用旁边显示的快捷键，暂停新的 MCP 工具调用。已启动的后台任务会继续运行。
+- **查看记录**　在「使用详情」中查看调用成功率、耗时和流量。排查问题时可以按工具和时间筛选调用历史。
+- **注意权限范围**　文件开关约束内置文件工具。终端和可执行的子服务拥有运行它们的系统账号权限，请仅向可信客户端开放。
+
+## 更新与反馈
+
+在桌面端打开「设置 → 通用设置 → 更新日志」，点击「检查更新」。下载完成后，等重要任务结束再点击「重启并安装」。如果旧版没有更新入口，请下载对应平台的安装包手动升级。
+
+发布页中的 `SHA256SUMS.txt` 用于核对下载文件，`update.json` 是客户端使用的签名更新清单。macOS 的 `-macos-arm64.zip` 供应用内更新使用。
+
+本仓库由 **BitFilmSet** 维护，仅发布客户端、版本说明和更新文件。提交问题时请附上系统、客户端版本和复现步骤，并遮盖账号、密钥和设备地址。
+
+[查看所有版本](https://github.com/Tonyhzk/bit-device-mcp-releases/releases) · [提交问题](https://github.com/Tonyhzk/bit-device-mcp-releases/issues/new)

@@ -11,19 +11,63 @@
 
 <p align="center">
   <a href="https://github.com/Tonyhzk/bit-device-mcp-releases/releases/latest"><strong>下载最新版</strong></a> ·
-  <a href="#快速接入">快速接入</a> ·
-  <a href="#多设备协作">多设备</a> ·
-  <a href="#权限与接管">权限管理</a>
+  <a href="#连接-chatgpt"><strong>连接 ChatGPT</strong></a> ·
+  <a href="#快速接入">本机接入</a> ·
+  <a href="#多设备协作">多设备</a>
 </p>
 
 BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备。你可以让 AI 查找文件、运行命令、操作浏览器或控制桌面，并为每台设备单独设置权限。**单机无需部署服务端，多台设备可以共用一个 MCP 地址。**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.png">
-  <img src="./assets/overview-light.png" width="100%" alt="桌面端首页和使用统计。左侧可开启本机入口、复制 MCP 地址，右侧展示工具调用趋势、排行和接入渠道。">
-</picture>
+## 连接 ChatGPT
 
-<p align="center"><sub>桌面端首页与使用统计 · 全部截图均使用演示数据</sub></p>
+在 Mac 或 Windows 电脑上[安装 BitDeviceMCP](#下载安装)。用内置的 **OpenTunnel** 生成公网地址，在 **ChatGPT 网页版** 添加插件，再回到 BitDeviceMCP 完成 **OAuth** 授权。
+
+<img src="./assets/chatgpt-setup.png" width="100%" alt="左边是 BitDeviceMCP 的公网首页，右边是 ChatGPT 添加自定义 MCP 服务器的表单。将复制的地址粘贴到服务器 URL，身份验证选 OAuth。">
+
+<p align="center"><sub>左侧复制 OpenTunnel 地址，右侧粘贴到 ChatGPT。请使用自己的地址，图中仅为示例。</sub></p>
+
+### 1. 在电脑上复制 OpenTunnel 地址
+
+1. 打开 BitDeviceMCP，按首页提示完成所需的系统授权。在「设置 → 功能权限」中只开启准备让 ChatGPT 使用的工具。
+2. 回到首页，选择 **公网 → OpenTunnel**（默认渠道），点击中央的电源按钮。首次使用时，阅读提示并点击「申请并启动」。已有地址时，按提示选择「复用原地址」。
+3. 等到首页显示「公网入口已就绪」和「OpenTunnel · 已连接」，点击 **复制地址**。保持客户端运行、电脑联网和隧道开启。
+
+### 2. 在 ChatGPT 中添加插件
+
+打开 [ChatGPT 插件页](https://chatgpt.com/plugins)，点击 **＋ 添加**，选择 **添加自定义 MCP 服务器**。新版插件页可直接添加，无需先开启开发者模式。
+
+- **名称**　填写 `BitDeviceMCP`，图标和描述可以留空。
+- **连接**　选 **服务器 URL**，粘贴刚复制的完整 HTTPS 地址，保留末尾的 `/mcp`。OpenTunnel 已经提供了公网地址，这里无需切换到「隧道」。
+- **身份验证**　选 **OAuth**。一般保留自动发现设置即可。若要求选择注册方法，在「高级 OAuth 设置」中选「动态客户端注册（DCR）」。无需手填客户端 ID、客户端密钥或 MCP 访问密钥。
+
+确认地址来自自己的设备，阅读风险提示，勾选「我已了解，并希望继续」，点击 **创建为插件**。如果出现「安装」或「连接」按钮，按页面提示继续。
+
+### 3. 在电脑上确认 OAuth 授权
+
+浏览器打开「在设备上确认授权」页面后，保持页面开启。回到运行 BitDeviceMCP 的电脑，在「OAuth 连接授权」弹窗中核对客户端、回调地址和本机的 OpenTunnel 地址。确认是自己刚发起的请求后，输入**浏览器显示的六位匹配码**，点击 **同意授权**。
+
+<img src="./assets/chatgpt-oauth.png" width="100%" alt="左侧的浏览器页面显示六位匹配码，右侧 BitDeviceMCP 授权弹窗中输入同一组数字，点击同意授权。">
+
+<p align="center"><sub>匹配码只填在 BitDeviceMCP 授权弹窗里。图中数字仅作示例，请勿把匹配码发到聊天中。</sub></p>
+
+### 4. 让 ChatGPT 测试连接
+
+返回 ChatGPT，等待工具列表加载，确认插件已安装。新建对话，输入 `@` 并选择 **BitDeviceMCP**，发送下面这句话。
+
+> 请用 BitDeviceMCP 调用一次 `ConnectionCheck`，不传参数，只告诉我设备是否连通。
+
+返回 `{"status":"ok"}` 表示请求已到达你的电脑。接下来就可以试试[下面的任务](#可以做什么)。ChatGPT 提示确认操作时，先核对要调用的工具和参数。
+
+<details>
+<summary><strong>找不到添加入口、连接失败或想撤销授权？</strong></summary>
+
+- **没有添加入口**　检查当前账号或工作空间是否允许创建自定义 MCP 插件。旧版界面可查看「设置 → 应用 → 创建」。菜单差异见 [OpenAI 官方接入说明](https://help.openai.com/zh-hans-cn/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。
+- **无法发现 OAuth 设置**　确认复制的是「公网 → OpenTunnel」的完整地址，不能使用 `127.0.0.1` 或局域网地址。在「设置 → 网络接入 → 公网 → 连接与认证」检查认证方式，选择「OAuth 与访问密钥」或「仅 OAuth」。
+- **匹配码过期**　回到 ChatGPT 重新发起连接，使用新页面上的匹配码。
+- **工具不可用**　检查「功能权限」「系统授权」和「用户接管」状态。
+- **撤销授权**　在 BitDeviceMCP 的「设置 → 网络接入 → 已授权客户端」中找到对应记录，单独撤销。若只想临时断开 OpenTunnel，在首页选中它并关闭该入口。
+
+</details>
 
 ## 可以做什么
 
@@ -43,6 +87,16 @@ BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备�
 </table>
 
 可用工具随设备平台和授权情况而变化。打开桌面端的「MCP与浏览器扩展」，可以查看工具参数、安装浏览器扩展，或接入已有的 MCP 子服务。多个 Agent 可以查找彼此的会话、互发消息，分别使用不同的浏览器窗口。
+
+<details>
+<summary><strong>查看桌面端首页与使用统计（演示数据）</strong></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.png">
+  <img src="./assets/overview-light.png" width="100%" alt="桌面端首页和使用统计。左侧可开启本机入口、复制 MCP 地址，右侧展示工具调用趋势、排行和接入渠道。">
+</picture>
+
+</details>
 
 ## 下载安装
 
@@ -86,7 +140,7 @@ sudo ./bit-device-mcp install
 
 ## 快速接入
 
-如果 AI 客户端和 BitDeviceMCP 在同一台电脑上，可以直接使用「本机」入口。
+以下步骤适用于安装在同一台电脑上的 AI 客户端。使用 ChatGPT 网页版请看[连接 ChatGPT](#连接-chatgpt)。
 
 1. 打开 BitDeviceMCP，在「设置 → 功能权限」里选择要开放的工具。
 2. 回到首页，选择「本机」。若入口还未开启，点击中央的电源按钮。

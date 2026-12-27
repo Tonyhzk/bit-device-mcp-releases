@@ -16,15 +16,15 @@
   <a href="#多设备协作">多设备</a>
 </p>
 
-BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备。你可以让 AI 查找文件、运行命令、操作浏览器或控制桌面，并为每台设备单独设置权限。**单机无需部署服务端，多台设备可以共用一个 MCP 地址。**
+BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备。你可以让 AI 查找文件、运行命令、操作浏览器或控制桌面，并为每台设备单独设置权限。**单机无需部署服务端。多台电脑可以分别接入，也可以通过服务端共用一个 MCP 地址。**
 
 ## 连接 ChatGPT
 
 在 Mac 或 Windows 电脑上[安装 BitDeviceMCP](#下载安装)。用内置的 **OpenTunnel** 生成公网地址，在 **ChatGPT 网页版** 添加插件，再回到 BitDeviceMCP 完成 **OAuth** 授权。
 
-<img src="./assets/chatgpt-setup.png" width="100%" alt="左边是 BitDeviceMCP 的公网首页，右边是 ChatGPT 添加自定义 MCP 服务器的表单。将复制的地址粘贴到服务器 URL，身份验证选 OAuth。">
+<img src="./assets/chatgpt-setup.png" width="100%" alt="左边是 BitDeviceMCP 的公网首页，右边是 ChatGPT 添加自定义 MCP 服务器的表单。名称填这台电脑的名字（图中为 MacBook Air），服务器 URL 填这台电脑的 OpenTunnel 地址，身份验证选 OAuth。">
 
-<p align="center"><sub>左侧复制 OpenTunnel 地址，右侧粘贴到 ChatGPT。请使用自己的地址，图中仅为示例。</sub></p>
+<p align="center"><sub>左侧复制本机的 OpenTunnel 地址，右侧填写设备名和「服务器 URL」。图中地址仅为示例。</sub></p>
 
 ### 1. 在电脑上复制 OpenTunnel 地址
 
@@ -32,11 +32,11 @@ BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备�
 2. 回到首页，选择 **公网 → OpenTunnel**（默认渠道），点击中央的电源按钮。首次使用时，阅读提示并点击「申请并启动」。已有地址时，按提示选择「复用原地址」。
 3. 等到首页显示「公网入口已就绪」和「OpenTunnel · 已连接」，点击 **复制地址**。保持客户端运行、电脑联网和隧道开启。
 
-### 2. 在 ChatGPT 中添加插件
+### 2. 在 ChatGPT 中按设备名添加插件
 
 打开 [ChatGPT 插件页](https://chatgpt.com/plugins)，点击 **＋ 添加**，选择 **添加自定义 MCP 服务器**。新版插件页可直接添加，无需先开启开发者模式。
 
-- **名称**　填写 `BitDeviceMCP`，图标和描述可以留空。
+- **名称**　**每台电脑用一个不同的名字**，比如 `MacBook Air` 或 `MacBook Pro M5 Max`。用你平时的叫法，方便在对话里直接点名。图标和描述可以留空。
 - **连接**　选 **服务器 URL**，粘贴刚复制的完整 HTTPS 地址，保留末尾的 `/mcp`。OpenTunnel 已经提供了公网地址，这里无需切换到「隧道」。
 - **身份验证**　选 **OAuth**。一般保留自动发现设置即可。若要求选择注册方法，在「高级 OAuth 设置」中选「动态客户端注册（DCR）」。无需手填客户端 ID、客户端密钥或 MCP 访问密钥。
 
@@ -50,13 +50,35 @@ BitDeviceMCP 通过 MCP（模型上下文协议）连接 AI 客户端和设备�
 
 <p align="center"><sub>匹配码只填在 BitDeviceMCP 授权弹窗里。图中数字仅作示例，请勿把匹配码发到聊天中。</sub></p>
 
-### 4. 让 ChatGPT 测试连接
+### 4. 在 ChatGPT 中设置这台电脑的工具权限
 
-返回 ChatGPT，等待工具列表加载，确认插件已安装。新建对话，输入 `@` 并选择 **BitDeviceMCP**，发送下面这句话。
+完成 OAuth 授权后，回到 ChatGPT 网页版。要让 ChatGPT 连续执行命令、写入文件或操作桌面，减少中途确认，建议为**你信任的设备**选择最高档「允许使用所有工具」。
 
-> 请用 BitDeviceMCP 调用一次 `ConnectionCheck`，不传参数，只告诉我设备是否连通。
+1. 打开 [设置 → 插件](https://chatgpt.com/settings/plugins-settings)，选中刚刚添加的设备（例如 **MacBook Air**），点击 **权限**。
+2. 如果连接了多个账号，先选中本次授权的账号。将默认的「允许使用低风险工具」切换为 **「允许使用所有工具」**。如有「保存」按钮，点击保存。
 
-返回 `{"status":"ok"}` 表示请求已到达你的电脑。接下来就可以试试[下面的任务](#可以做什么)。ChatGPT 提示确认操作时，先核对要调用的工具和参数。
+<p align="center">
+  <img src="./assets/chatgpt-permissions.png" width="544" alt="ChatGPT 网页版权限选项。第三项允许使用低风险工具是默认值，第四项允许使用所有工具已选中，标有风险较高。">
+</p>
+
+> **风险较高**　开启后，修改文件、执行命令等操作可能不再逐次询问。ChatGPT 这一档控制何时需要确认。实际能用哪些工具，仍取决于 BitDeviceMCP 的「功能权限」、操作系统授权和工作空间策略。
+
+找不到最高档时，先确认打开的是**这台电脑的插件权限**。全局默认权限里没有这一档，部分账号或工作空间也可能不提供。详见 [OpenAI 应用权限说明](https://help.openai.com/zh-hans-cn/articles/20001495-managing-app-permissions-in-chatgpt)。
+
+### 5. 按设备名测试连接
+
+新建对话，输入 `@`，选择第 2 步填写的设备名，例如 **MacBook Air**。发送下面的指令时，也用你自己的设备名。
+
+> 请在我的 MacBook Air 上调用一次 `ConnectionCheck`，不传参数，只告诉我是否连通。
+
+工具返回 `{"status":"ok"}` 表示连接成功。接下来就可以试试[这些任务](#可以做什么)。
+
+**接入第二台电脑时**，在那台电脑上启动 OpenTunnel，用它自己的地址添加另一个插件，单独完成授权和权限设置。假设第二台叫 `MacBook Pro M5 Max`，你可以这样告诉 ChatGPT。
+
+- 「去我的 MacBook Air 上找一下昨天下载的 PDF，只列文件名。」
+- 「看看我的 MacBook Pro M5 Max 上视频导出到哪了，截一下进度窗口。」
+
+如果想用一个地址管理所有设备，请看[多设备协作](#多设备协作)。
 
 <details>
 <summary><strong>找不到添加入口、连接失败或想撤销授权？</strong></summary>
@@ -147,7 +169,7 @@ sudo ./bit-device-mcp install
 3. 在 AI 客户端添加 **Streamable HTTP** 类型的 MCP 服务。使用首页的「复制地址」填入服务地址。若启用了访问密钥，点旁边的箭头，选择「复制 MCP 配置」，把认证信息一并填入客户端。
 4. 保存并刷新工具列表，在对话中发送下面这句话。
 
-> 请调用 BitDeviceMCP 的 `ConnectionCheck`，不传参数，告诉我设备是否连通。
+> 请在这台电脑上调用一次 `ConnectionCheck`，不传参数，告诉我设备是否连通。
 
 看到 `{"status":"ok"}` 就说明连接成功。含密钥的配置只填入可信客户端的设置，请勿发到聊天或公开的 Issue 中。
 
